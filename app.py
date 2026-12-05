@@ -1,4 +1,3 @@
-!pip install groq Gradio
 import gradio as gr
 import os
 from groq import Groq
@@ -7,7 +6,7 @@ from google.colab import userdata
 
 
 # Groq API
-client = Groq(api_key=userdata.get('GROQ_API_KEY'))
+client = Groq(api_key=os.environ('GROQ_API_KEY'))
 
 # Groq LLM
 def ask_groq(question):
@@ -122,10 +121,7 @@ with gr.Blocks() as demo:
         outputs=[question, answer]
     )
 
-gr.close_all()
-demo.launch(
-    server_name="0.0.0.0",
-    server_port=7861,
-    share=True
+if __name__ == '__main__':
+    demo.launch(server_name='0.0.0.0', server_port=int(os.environ['PORT']) if 'PORT' in os.environ else None)
 )
 
